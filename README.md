@@ -1,82 +1,118 @@
 # Amiga Cleaning Services
 
-Amiga is the current work I'm building: a Bay Area home cleaning business backed by custom software for quoting, service logic, operations, and customer experience.
+**Clear scope. A live quote or estimate for the home and service area. A booking path connected to how the work is actually run.**
 
-The goal is not to make a cleaning business look more technical than it is. The goal is to build a service business that runs with more clarity, tighter execution, and a better customer experience because the software actually matches how the work gets done.
+Amiga is an owner-operated residential cleaning service across San Francisco, the Peninsula, the Coastside, and the South Bay. Customers can compare four structured services, see the current quote or estimate for the job, add payment details, and secure the booking online. Larger, unusual, and remote-route jobs are reviewed by hand.
 
-## Why I'm Building It
+[Get the current quote or estimate](https://amigaclean.com/?quote=open) · [Browse service areas](https://amigaclean.com/areas)
 
-Most local service businesses still run on disconnected forms, manual pricing, spreadsheets, and generic booking tools that do not reflect how the business actually works.
+## Start here
 
-That creates obvious problems:
+### For customers
 
-- inconsistent quotes
-- vague service scope
-- weak operational visibility
-- brittle dispatch and staffing workflows
-- a customer experience that feels generic from first visit to final service
+1. [Compare Amiga’s cleaning services](docs/services.md)
+2. [Find your city](docs/service-areas.md)
+3. [See how quoting and booking work](docs/how-booking-works.md)
+4. [Open the live quote flow](https://amigaclean.com/?quote=open)
 
-Amiga is my attempt to solve that from the inside out.
+### For technical readers
 
-## What Makes It Different
+Read [the public-safe architecture](docs/architecture.md) for the system behind service definitions, zone-aware quoting, availability, booking, route-day planning, checklists, and service notes.
 
-This is not just a cleaning website with a booking form attached.
+## Four structured services
 
-Amiga is being built more like an operating system for a real local service business:
+- [Recurring house cleaning](https://amigaclean.com/services/recurring-clean)
+- [Deep cleaning](https://amigaclean.com/services/deep-clean)
+- [Move-in and move-out cleaning](https://amigaclean.com/services/move-out-clean)
+- [Post-construction cleaning](https://amigaclean.com/services/post-construction)
 
-- quote logic that reflects actual service scope and add-ons
-- structured service definitions instead of vague marketing copy
-- internal workflows for staffing, routing, and checklists
-- customer-facing pages built around clear decision points
-- a product approach applied to an offline service business
+The live service pages and quote flow are the source of truth for current scope, availability, and pricing. This repository does not publish price values.
 
-## How It Works
+## What makes Amiga different
 
-Amiga has two connected layers:
+### One operating model from page to service
 
-1. the public customer layer
-- service pages
-- city pages
-- quote flow
-- service-area discovery
+The public service pages, quote flow, schedule, route context, checklist, and service notes are designed around the same service definitions. The goal is to reduce the gap between what a customer selects and what the team is prepared to deliver.
 
-2. the internal operations layer
-- pricing rules
-- service definitions
-- add-on eligibility
-- route and staffing workflows
-- execution checklists
+### Owner-operated
 
-That is the main difference from a typical small local business site. The public experience and the internal operating model are being built together instead of patched together with separate tools.
+Amiga is a real local service business, not a marketplace or a lead form that passes the work elsewhere. The owner stays close to quoting, booking, service design, and operating decisions.
 
-## Tech Behind It
+### W-2 employee model
 
-- TypeScript
-- React
-- TanStack Router
-- Cloudflare Workers
-- custom pricing and booking logic
-- internal operations tooling for quotes, scheduling, routes, and execution
+Amiga’s model uses W-2 employees rather than independent contractors. That supports training, accountability, and a more consistent operating standard as the team grows.
 
-## Live Pages
+### Zone-aware quoting and route-day logistics
 
-- Website: [amigaclean.com](https://amigaclean.com)
-- Service Areas: [amigaclean.com/areas](https://amigaclean.com/areas)
-- House Cleaning Palo Alto: [amigaclean.com/house-cleaning-palo-alto](https://amigaclean.com/house-cleaning-palo-alto)
-- Deep Cleaning Palo Alto: [amigaclean.com/deep-cleaning-palo-alto](https://amigaclean.com/deep-cleaning-palo-alto)
-- Move-Out Cleaning Palo Alto: [amigaclean.com/move-out-cleaning-palo-alto](https://amigaclean.com/move-out-cleaning-palo-alto)
-- Post-Construction Cleaning Palo Alto: [amigaclean.com/post-construction-cleaning-palo-alto](https://amigaclean.com/post-construction-cleaning-palo-alto)
+A service visit is not operationally identical in every city on every date. Amiga’s quote and availability flow can account for service area and route context. The customer sees the current result in the live flow instead of a price copied into this repository.
 
-## Current Focus
+### Human review where it matters
 
-- improving quote accuracy and conversion
-- expanding city and service landing pages
-- tightening service definitions and add-on logic
-- building better operations tooling behind Amiga
+Large homes, heavy conditions, post-construction projects, and remote-route visits can need human review. Amiga does not force every job through an automatic path when the scope or logistics need a closer look.
 
-## Public Roadmap
+### Structured scope and real service notes
 
-- expand live city coverage beyond the current Palo Alto pilot stack
-- keep pricing and add-on logic aligned with real service execution
-- improve the quote experience without hiding important scope details
-- keep service-area discovery and public content tied to the actual business footprint
+Each service has a defined scope rather than a vague “standard clean.” Public-safe service notes help document checklist focus, local context, and lessons that can improve future service design without exposing a customer or property.
+
+## Why I’m building it
+
+I’m building Amiga as both a cleaning business and the operating system behind it.
+
+Many local-service websites stop at a form. The actual quote, schedule, payment step, route, checklist, and customer context live in separate tools and drift apart. Amiga is an attempt to make those layers describe the same work.
+
+The goal is not to make cleaning sound technical. The goal is to use software where it creates a clearer customer promise and a more executable service.
+
+## The first booking exposed the real system
+
+The first customer liked the site, then reached a Stripe payment step that was still in test/demo mode and could not complete the booking. I corrected the blocker quickly, checked the path end to end, and the customer booked for the next day.
+
+The lesson was simple: the pages are not the product by themselves; quote, payment details, and booking completion have to work as one path.
+
+[Read the fuller booking story](docs/how-booking-works.md#the-first-booking-exposed-the-real-system)
+
+## Public system overview
+
+```text
+Service and city pages
+→ structured quote inputs
+→ live quote or estimate
+→ availability or human review
+→ payment details
+→ secured booking
+→ route and checklist execution
+→ public-safe service notes and learning
+```
+
+The production application is private. This repository documents the public service model and the public-safe architecture behind it.
+
+## Technology
+
+Amiga’s application uses TypeScript, React, TanStack Router, Cloudflare-based delivery, and custom service-business logic. The important part is not the dependency list; it is the connection among customer decisions, quote logic, booking state, and delivery operations.
+
+## Public/private boundary
+
+This repository can explain:
+
+- Service families and service-area structure.
+- Customer-facing quote and booking concepts.
+- Route-day and human-review principles.
+- High-level application architecture.
+- Public-safe service notes.
+
+It does not publish:
+
+- Price formulas or internal thresholds.
+- Customer, property, staff, or route data.
+- Provider configuration.
+- Database design.
+- Detailed internal operating procedures.
+
+## Live links
+
+- [Amiga Cleaning Services](https://amigaclean.com)
+- [Service areas](https://amigaclean.com/areas)
+- [Current quote or estimate](https://amigaclean.com/?quote=open)
+
+---
+
+Amiga is owner-operated and built in public where doing so helps customers and builders understand the service. Production data and private operations stay private.
